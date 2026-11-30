@@ -5,7 +5,7 @@
 
   // ── Who to notify ───────────────────────────────────────────────────────────
   // Assign PRs to yourself so they show up in your review queue
-  "assignees": ["elia-epita"],
+  "assignees": ["eliotjerusalmi"],
 
   // Add a label to every Renovate PR — makes them easy to filter
   "labels": ["dependencies"],
