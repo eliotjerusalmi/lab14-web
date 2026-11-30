@@ -1,0 +1,32 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write # create tags and GitHub releases
+  issues: write # comment on released issues
+  pull-requests: write # comment on released PRs
+
+jobs:
+  release:
+    name: Semantic release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # No package.json in this Python project: npx fetches semantic-release and its plugins on the fly
+      - name: Run semantic-release
+        run: npx -p semantic-release -p @semantic-release/changelog -p @semantic-release/git semantic-release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
